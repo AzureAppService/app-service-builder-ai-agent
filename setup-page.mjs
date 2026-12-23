@@ -9,6 +9,7 @@ const inline = text => escape(text)
 /** Read-only, escaped reader for this sample's small Markdown setup subset. */
 export function setupPage() {
   const source = readFileSync(new URL('./README.md', import.meta.url), 'utf8')
+    .replaceAll('\r\n', '\n')
     .split('## Setup\n')[1].split('\n## Recovery')[0];
   let fenced = false;
   const body = source.split('\n').map(line => {
