@@ -129,7 +129,8 @@ test('one authenticated turn calls the real API contract with bounded, tool-free
     const body = JSON.parse(options.body);
     assert.equal(body.model, env.OPENAI_MODEL);
     assert.equal(body.input, 'Explain HTTP');
-    assert.equal(body.max_output_tokens, 512);
+    assert.equal(body.max_output_tokens, 1024);
+    assert.equal(body.reasoning, undefined);
     assert.equal(body.store, false);
     assert.equal(body.stream, false);
     assert.deepEqual(body.tools, []);
@@ -176,7 +177,8 @@ test('Azure OpenAI uses the configured resource and deployment with the bounded 
     const body = JSON.parse(options.body);
     assert.equal(body.model, azureEnv.AZURE_OPENAI_DEPLOYMENT);
     assert.equal(body.input, 'Explain HTTP');
-    assert.equal(body.max_output_tokens, 512);
+    assert.equal(body.max_output_tokens, 1024);
+    assert.deepEqual(body.reasoning, { effort: 'none' });
     assert.equal(body.store, false);
     assert.equal(body.stream, false);
     assert.deepEqual(body.tools, []);

@@ -154,7 +154,8 @@ export function createApp({ env = process.env, fetchImpl = fetch, timeoutMs = 10
         body: JSON.stringify({
           model, input: input.message,
           instructions: 'You are a concise development assistant. Answer in plain text. Do not request secrets.',
-          max_output_tokens: 512, store: false, stream: false, tools: [],
+          ...(azure ? { reasoning: { effort: 'none' } } : {}),
+          max_output_tokens: 1024, store: false, stream: false, tools: [],
         }),
         signal: controller.signal, redirect: 'error',
       });
